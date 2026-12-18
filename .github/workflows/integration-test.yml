@@ -84,12 +84,12 @@ jobs:
       id-token: "write"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: nais/deploy/actions/deploy@6fe576e10c7a325643bad96566bd6cb180a2f782 # v2
+      - uses: nais/deploy/actions/deploy@427e29c94d911626a023a76f402f6dcae1f840b7 # v3
         env:
           CLUSTER: test
           RESOURCE: .nais/test-pr.yaml
-          VAR: image=${{ needs.docker-build.outputs.image-tag }},pr-number=${{github.event.number}}
-          DEPLOY_SERVER: deploy.ssb.cloud.nais.io:443
+          IMAGE: ${{ needs.docker-build.outputs.image-tag }}
+          VAR: pr-number=${{ github.event.number }}
 
   mabl-test:
     name: Run mabl tests
