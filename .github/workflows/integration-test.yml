@@ -88,7 +88,8 @@ jobs:
         env:
           CLUSTER: test
           RESOURCE: .nais/test-pr.yaml
-          VAR: image=${{ needs.docker-build.outputs.image-tag }},pr-number=${{ github.event.number }}
+          IMAGE: ${{ needs.docker-build.outputs.image-tag }}
+          VAR: pr-number=${{ github.event.number }}
 
   mabl-test:
     name: Run mabl tests
